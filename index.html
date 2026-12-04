@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Calendario dell'Avvento — Per Te</title>
+  <title>Calendario dell'Avvento • Natale Per Te</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #160709;
-      --bg-card-top: #381116;
-      --bg-card-bottom: #1d090c;
+      --bg-dark: #140507;
+      --bg-card-top: #3a1116;
+      --bg-card-bottom: #1b080b;
       --gold: #d4a656;
-      --gold-light: #f0cf8e;
-      --red-badge: #421217;
+      --gold-light: #f5d898;
+      --gold-dark: #9c7228;
+      --crimson: #8f141e;
+      --red-badge: #471218;
       --text-main: #fdf7f2;
-      --text-muted: #d8c6be;
-      --border-gold: rgba(212, 166, 86, 0.42);
+      --text-muted: #dcc8c0;
+      --border-gold: rgba(212, 166, 86, 0.48);
     }
 
     * {
@@ -31,9 +33,38 @@
       height: 100%;
       width: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 0%, #3a1116 0%, var(--bg-dark) 75%);
+      background: radial-gradient(circle at 50% 0%, #441319 0%, var(--bg-dark) 75%);
       color: var(--text-main);
       font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Strisce dorate decorative laterali */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      pointer-events: none;
+      z-index: 3;
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--gold) 0px,
+        var(--gold-light) 14px,
+        var(--gold-dark) 22px,
+        transparent 22px,
+        transparent 34px
+      );
+      opacity: 0.42;
+    }
+
+    body::before {
+      left: 6px;
+    }
+
+    body::after {
+      right: 6px;
     }
 
     #snow-canvas {
@@ -56,15 +87,31 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      padding: 14px 16px 18px;
+      padding: 14px 18px 18px;
     }
 
-    /* Header */
+    /* Header con striscia dorata a motivi natalizi */
     .top-bar {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       margin-bottom: 12px;
+    }
+
+    .festive-ribbon {
+      height: 7px;
+      width: 100%;
+      border-radius: 999px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--gold-light) 0px,
+        var(--gold) 12px,
+        var(--crimson) 12px,
+        var(--crimson) 18px,
+        var(--gold-dark) 18px,
+        var(--gold-dark) 26px
+      );
+      box-shadow: 0 0 12px rgba(212, 166, 86, 0.35);
     }
 
     .progress-track {
@@ -78,7 +125,7 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold));
       border-radius: 99px;
       transition: width 0.3s ease;
     }
@@ -93,7 +140,7 @@
     .day-indicator {
       font-size: 0.9rem;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--gold-light);
       white-space: nowrap;
     }
 
@@ -104,12 +151,12 @@
     }
 
     .pill-btn {
-      background: rgba(34, 11, 14, 0.88);
+      background: rgba(42, 12, 16, 0.9);
       border: 1px solid var(--border-gold);
       color: var(--text-main);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 99px;
       cursor: pointer;
       transition: transform 0.15s ease, background 0.2s ease;
@@ -119,7 +166,7 @@
       transform: scale(0.95);
     }
 
-    /* Card con cornice dorata */
+    /* Card principale con doppia cornice dorata e strisce */
     .card-viewport {
       flex: 1;
       position: relative;
@@ -129,17 +176,51 @@
     }
 
     .slide-card {
+      position: relative;
       width: 100%;
-      background: linear-gradient(170deg, rgba(62, 20, 25, 0.92) 0%, rgba(31, 10, 13, 0.96) 55%, rgba(22, 8, 10, 0.98) 100%);
-      border: 1px solid var(--border-gold);
+      background:
+        linear-gradient(170deg, rgba(66, 20, 26, 0.94) 0%, rgba(30, 9, 12, 0.97) 58%, rgba(20, 7, 9, 0.99) 100%);
+      border: 1.5px solid var(--gold);
       border-radius: 26px;
-      padding: 24px 20px 18px;
+      padding: 22px 20px 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(212, 166, 86, 0.12);
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 4px rgba(212, 166, 86, 0.11),
+        inset 0 0 0 5px rgba(212, 166, 86, 0.28);
       overflow-y: auto;
       animation: fadeSlide 0.26s ease;
+    }
+
+    .slide-card::before,
+    .slide-card::after {
+      content: "";
+      position: sticky;
+      left: 0;
+      right: 0;
+      height: 3px;
+      flex-shrink: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 6px,
+        var(--gold) 6px,
+        var(--gold-light) 18px,
+        var(--gold) 24px
+      );
+      opacity: 0.75;
+    }
+
+    .slide-card::before {
+      top: -22px;
+      margin-bottom: 12px;
+    }
+
+    .slide-card::after {
+      bottom: -18px;
+      margin-top: 12px;
     }
 
     @keyframes fadeSlide {
@@ -148,10 +229,12 @@
     }
 
     .badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       align-self: flex-start;
-      background: var(--red-badge);
-      border: 1px solid rgba(212, 166, 86, 0.35);
+      background: linear-gradient(135deg, #57141c, #380b10);
+      border: 1px solid var(--gold);
       color: var(--gold-light);
       font-size: 0.72rem;
       font-weight: 700;
@@ -159,39 +242,69 @@
       text-transform: uppercase;
       padding: 6px 13px;
       border-radius: 99px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
     }
 
     .slide-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.15rem;
+      font-size: 2.05rem;
       line-height: 1.12;
       font-weight: 700;
       color: var(--text-main);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
     }
 
     .divider {
-      width: 46px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .divider::before {
+      content: "";
+      width: 44px;
       height: 2px;
-      background: var(--gold);
+      background: linear-gradient(90deg, var(--gold-light), var(--gold));
       border-radius: 2px;
-      margin-bottom: 18px;
+    }
+
+    .divider::after {
+      content: "✦";
+      color: var(--gold-light);
+      font-size: 0.85rem;
+    }
+
+    /* Sticker natalizio in cornice dorata per ogni slide (esclusa la copertina) */
+    .slide-cat-frame {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 14px;
+      border-radius: 20px;
+      border: 2px solid var(--gold-light);
+      background-color: #fbf5ec;
+      background-repeat: no-repeat;
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.45),
+        0 0 0 3px rgba(212, 166, 86, 0.25);
     }
 
     .slide-text {
-      font-size: 1rem;
-      line-height: 1.62;
+      font-size: 0.98rem;
+      line-height: 1.6;
       color: var(--text-muted);
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .quote-box {
-      background: rgba(0, 0, 0, 0.26);
-      border-left: 3px solid var(--gold);
+      background: rgba(212, 166, 86, 0.07);
+      border: 1px solid rgba(212, 166, 86, 0.35);
+      border-left: 4px solid var(--gold-light);
       border-radius: 14px;
       padding: 14px 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       font-style: italic;
       font-size: 0.93rem;
       line-height: 1.55;
@@ -205,15 +318,15 @@
       gap: 8px;
       width: 100%;
       padding: 15px 18px;
-      background: linear-gradient(135deg, var(--gold) 0%, #c2913e 100%);
-      color: #1c090b;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-dark) 100%);
+      color: #1b0709;
       font-weight: 700;
       font-size: 1rem;
-      border: none;
+      border: 1px solid var(--gold-light);
       border-radius: 16px;
       cursor: pointer;
       text-decoration: none;
-      box-shadow: 0 8px 22px rgba(212, 166, 86, 0.22);
+      box-shadow: 0 8px 22px rgba(212, 166, 86, 0.28);
       transition: transform 0.15s ease;
       margin-top: 6px;
     }
@@ -224,7 +337,7 @@
 
     .interactive-box {
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(212, 166, 86, 0.28);
+      border: 1px solid rgba(212, 166, 86, 0.35);
       border-radius: 16px;
       padding: 14px;
       margin-bottom: 14px;
@@ -234,7 +347,7 @@
       display: block;
       width: 100%;
       text-align: left;
-      background: rgba(34, 11, 14, 0.9);
+      background: rgba(34, 11, 14, 0.92);
       border: 1px solid var(--border-gold);
       color: var(--text-main);
       padding: 11px 14px;
@@ -245,12 +358,12 @@
     }
 
     .quiz-option.correct {
-      background: rgba(46, 125, 50, 0.35);
+      background: rgba(46, 125, 50, 0.38);
       border-color: #66bb6a;
     }
 
     .quiz-option.wrong {
-      background: rgba(168, 28, 40, 0.45);
+      background: rgba(168, 28, 40, 0.48);
       border-color: #ef5350;
     }
 
@@ -269,9 +382,9 @@
       align-items: center;
       padding-top: 12px;
       margin-top: auto;
-      border-top: 1px solid rgba(212, 166, 86, 0.14);
+      border-top: 1px solid rgba(212, 166, 86, 0.24);
       font-size: 0.8rem;
-      color: var(--text-muted);
+      color: var(--gold-light);
     }
 
     /* Navigazione inferiore */
@@ -287,8 +400,8 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: rgba(34, 11, 14, 0.9);
-      border: 1px solid var(--border-gold);
+      background: rgba(42, 12, 16, 0.92);
+      border: 1px solid var(--gold);
       color: var(--gold-light);
       font-size: 1.15rem;
       display: flex;
@@ -322,15 +435,15 @@
 
     .dot.active {
       width: 20px;
-      background: var(--gold);
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
     }
 
-    /* Modale Mappa dei 24 Gattini con cornice dorata */
+    /* Modale Mappa dei 24 Gattini con decorazioni e strisce dorate */
     .modal-overlay {
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(10, 3, 5, 0.86);
+      background: rgba(10, 3, 5, 0.88);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
@@ -347,11 +460,18 @@
       max-width: 410px;
       max-height: 90dvh;
       overflow-y: auto;
-      background: linear-gradient(170deg, #3a1217 0%, #190608 100%);
-      border: 1px solid var(--gold);
+      background: linear-gradient(170deg, #42141a 0%, #190608 100%);
+      border: 1.5px solid var(--gold);
       border-radius: 24px;
       padding: 18px 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 0 3px rgba(212, 166, 86, 0.14);
+    }
+
+    .modal-ribbon {
+      height: 4px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--crimson), var(--gold-light), var(--gold-dark));
     }
 
     .modal-header {
@@ -371,7 +491,7 @@
     .close-btn {
       background: transparent;
       border: none;
-      color: var(--text-muted);
+      color: var(--gold-light);
       font-size: 1.4rem;
       cursor: pointer;
       padding: 4px 8px;
@@ -389,13 +509,14 @@
       aspect-ratio: 1 / 1;
       width: 100%;
       border-radius: 14px;
-      border: 1.5px solid var(--border-gold);
+      border: 1.5px solid var(--gold);
       background-color: #fff;
       background-image: url('IMG_4385.jpeg');
       background-size: 500% 500%;
       background-repeat: no-repeat;
       cursor: pointer;
       overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 0 0 2px rgba(245, 216, 152, 0.35);
       transition: transform 0.14s ease, border-color 0.2s ease;
     }
 
@@ -405,14 +526,14 @@
 
     .cat-btn.today {
       border: 2.5px solid var(--gold-light);
-      box-shadow: 0 0 12px rgba(240, 207, 142, 0.65);
+      box-shadow: 0 0 14px rgba(245, 216, 152, 0.75);
     }
 
     .cat-btn.locked::after {
       content: "🔒";
       position: absolute;
       inset: 0;
-      background: rgba(18, 6, 8, 0.62);
+      background: rgba(18, 6, 8, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -423,9 +544,9 @@
       width: 100%;
       padding: 12px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-gold);
-      color: var(--text-main);
+      background: rgba(212, 166, 86, 0.08);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
       font-weight: 600;
       font-size: 0.9rem;
       cursor: pointer;
@@ -448,11 +569,12 @@
 
   <div class="app">
     <div class="top-bar">
+      <div class="festive-ribbon"></div>
       <div class="progress-track">
         <div class="progress-fill" id="progress-fill"></div>
       </div>
       <div class="top-controls">
-        <div class="day-indicator" id="day-indicator">Copertina</div>
+        <div class="day-indicator" id="day-indicator">✦ Copertina</div>
         <div class="pill-group">
           <button class="pill-btn" id="open-map-btn">Tutti i giorni</button>
           <button class="pill-btn" id="today-btn">Oggi</button>
@@ -472,8 +594,9 @@
 
   <div class="modal-overlay" id="map-modal">
     <div class="modal-card">
+      <div class="modal-ribbon"></div>
       <div class="modal-header">
-        <h2 class="modal-title">Mappa dei 24 Giorni</h2>
+        <h2 class="modal-title">🎄 Mappa dei 24 Giorni</h2>
         <button class="close-btn" id="close-map-btn">✕</button>
       </div>
       <div class="cats-grid" id="cats-grid"></div>
@@ -492,26 +615,55 @@
         : `https://wa.me/?text=${encoded}`;
     }
 
+    const stickerPool = (() => {
+      const list = [];
+      for (let i = 0; i < 16; i++) {
+        const c = i % 4;
+        const r = Math.floor(i / 4);
+        list.push({
+          img: 'gatti.JPG',
+          size: '400% 400%',
+          posX: (c * 100) / 3,
+          posY: (r * 100) / 3
+        });
+      }
+      for (let j = 0; j < 9; j++) {
+        const c = j % 3;
+        const r = Math.floor(j / 3);
+        list.push({
+          img: 'capibara.JPG',
+          size: '300% 300%',
+          posX: (c * 100) / 2,
+          posY: (r * 100) / 2
+        });
+      }
+      for (let k = list.length - 1; k > 0; k--) {
+        const rand = Math.floor(Math.random() * (k + 1));
+        [list[k], list[rand]] = [list[rand], list[k]];
+      }
+      return list.slice(0, 24);
+    })();
+
     const slides = [
       {
         day: 0,
-        badge: "DICEMBRE • PER TE",
+        badge: "🎄 DICEMBRE • PER TE",
         title: "24 piccoli motivi per sorridere insieme",
-        text: "Di solito a dicembre si regalano i soliti calendari pieni di cioccolatini, ma io volevo farti qualcosa di diverso: un pensiero solo tuo, fatto apposta per accompagnarti giorno dopo giorno fino a Natale.",
+        text: "Di solito a dicembre si regalano i soliti calendari pieni di cioccolatini, ma io volevo farti qualcosa di diverso: un pensiero solo tuo, fatto apposta per accompagnarti giorno dopo giorno fino a quando verrai qui.",
         extraHTML: `
-          <button class="action-btn" onclick="goToSlide(1)">Inizia dal Giorno 1 →</button>
+          <button class="action-btn" onclick="goToSlide(1)">Inizia dal Giorno 1 ✦</button>
         `
       },
       {
         day: 1,
-        badge: "1 DICEMBRE • INIZIO",
+        badge: "❄️ 1 DICEMBRE • INIZIO",
         title: "Il primo giorno del nostro dicembre",
-        text: "Non servono grandi frasi per iniziare: volevo solo che ogni giorno di questo mese avesse un piccolo pensiero dedicato a te.",
+        text: "Non servono grandi frasi per iniziare: volevo solo che ogni giorno avesse un piccolo pensiero dedicato a te in attesa di quando sarai qui.",
         quote: "«Le cose più belle non sono quelle che si comprano, ma quelle che ti fanno sentire pensata anche quando siamo lontani.»"
       },
       {
         day: 2,
-        badge: "2 DICEMBRE • GIOCO",
+        badge: "🎁 2 DICEMBRE • GIOCO",
         title: "A quale sto pensando?",
         text: "Ci sono tante canzoni che mi fanno venire in mente te, ma sono troppe da dedicare tutte: perciò lascio scegliere a te a quale sto pensando adesso.",
         extraHTML: `
@@ -522,25 +674,25 @@
       },
       {
         day: 3,
-        badge: "3 DICEMBRE • PENSIERO",
+        badge: "✨ 3 DICEMBRE • PENSIERO",
         title: "Quando il tempo vola",
-        text: "Quando sto bene con te le ore passano senza che me ne accorga. Non serve fare grandi cose: basta avere la tua presenza per sentirmi subito nel posto giusto."
+        text: "Non vedo l'ora di averti qui con me: quando sto con te le ore passano senza che me ne accorga e mi sento subito nel posto giusto."
       },
       {
         day: 4,
-        badge: "4 DICEMBRE • BUONO REGALO",
+        badge: "🎟️ 4 DICEMBRE • BUONO REGALO",
         title: "Un desiderio a tua scelta",
-        text: "Oggi niente regole: hai appena sbloccato un buono valido per una serata organizzata interamente come vuoi tu.",
+        text: "Oggi niente regole: hai appena sbloccato un buono valido per un'uscita o una serata organizzata interamente come vuoi tu quando verrai.",
         extraHTML: `
           <div class="interactive-box">
-            <strong>🎟️ Coupon Ufficiale #01</strong><br>
-            <span style="font-size:0.86rem;color:var(--text-muted);">Valido sempre, senza scadenza. Basta uno screenshot per riscattarlo.</span>
+            <strong>🎁 Coupon Natalizio #01</strong><br>
+            <span style="font-size:0.86rem;color:var(--text-muted);">Valido appena sarai qui: scegli tu cosa fare e dove andare.</span>
           </div>
         `
       },
       {
         day: 5,
-        badge: "5 DICEMBRE • PICCOLO QUIZ",
+        badge: "🎄 5 DICEMBRE • PICCOLO QUIZ",
         title: "Quanto ci conosciamo?",
         text: "Vediamo se indovini al primo colpo: qual è la prima cosa che noto quando ti guardo?",
         extraHTML: `
@@ -553,15 +705,15 @@
       },
       {
         day: 6,
-        badge: "6 DICEMBRE • PENSIERO",
+        badge: "❄️ 6 DICEMBRE • PENSIERO",
         title: "Il tuo posto sicuro",
         text: "Qualunque giornata storta tu possa avere, ricordati che qui hai sempre qualcuno pronto ad ascoltarti, farti ridere e tenerti stretta."
       },
       {
         day: 7,
-        badge: "7 DICEMBRE • RICARICA",
+        badge: "💋 7 DICEMBRE • RICARICA",
         title: "Contatore di baci",
-        text: "Tocca il pulsante qui sotto per accumulare i baci che ti devo la prossima volta che ci vediamo.",
+        text: "Tocca il pulsante qui sotto per accumulare i baci che ti devo appena ci vediamo.",
         extraHTML: `
           <div class="interactive-box">
             <div class="kiss-display" id="kiss-count">0 💋</div>
@@ -571,49 +723,49 @@
       },
       {
         day: 8,
-        badge: "8 DICEMBRE • ATMOSFERA",
+        badge: "✨ 8 DICEMBRE • ATMOSFERA",
         title: "Luci d'inverno",
-        text: "Dicembre ha un'aria diversa quando c'è qualcuno con cui condividere il freddo fuori e il caldo dentro."
+        text: "Questo periodo ha un'aria diversa pensando a quando verrai a trovarmi e potremo goderci le giornate insieme."
       },
       {
         day: 9,
-        badge: "9 DICEMBRE • PROMESSA",
+        badge: "🎄 9 DICEMBRE • PROMESSA",
         title: "Sempre dalla tua parte",
         text: "Anche quando non lo dico ad alta voce, faccio il tifo per te in ogni cosa che fai."
       },
       {
         day: 10,
-        badge: "10 DICEMBRE • BUONO DOLCE",
+        badge: "🍫 10 DICEMBRE • BUONO DOLCE",
         title: "Pausa golosa",
-        text: "Oggi hai diritto a una merenda, una cioccolata calda o il tuo dolce preferito offerto da me.",
+        text: "Quando sarai qui hai diritto a una merenda, una cioccolata calda o il tuo dolce preferito offerto da me.",
         extraHTML: `
           <div class="interactive-box">
-            <strong>🍫 Coupon Ufficiale #02</strong><br>
-            <span style="font-size:0.86rem;color:var(--text-muted);">Validità immediata: scegli tu dove e quando.</span>
+            <strong>🍬 Coupon Natalizio #02</strong><br>
+            <span style="font-size:0.86rem;color:var(--text-muted);">Pronto da riscattare appena arrivi: scegli tu dove e quando.</span>
           </div>
         `
       },
       {
         day: 11,
-        badge: "11 DICEMBRE • DETTAGLI",
+        badge: "❄️ 11 DICEMBRE • DETTAGLI",
         title: "Le piccole cose",
         text: "Sono i messaggi improvvisi, le risate per niente e gli sguardi complici a rendere speciale tutto quello che abbiamo."
       },
       {
         day: 12,
-        badge: "12 DICEMBRE • METÀ STRADA",
+        badge: "🎄 12 DICEMBRE • METÀ STRADA",
         title: "Siamo a metà del viaggio",
-        text: "Dodici giorni passati, altri dodici da scoprire insieme prima di Natale."
+        text: "Dodici giorni passati, e ogni giorno che passa ci avvicina sempre di più a quando verrai da me."
       },
       {
         day: 13,
-        badge: "13 DICEMBRE • COMPLICITÀ",
+        badge: "✨ 13 DICEMBRE • COMPLICITÀ",
         title: "Io e te",
-        text: "Non serve fare chissà cosa per stare bene: basta essere nello stesso posto, anche in silenzio."
+        text: "Non serve fare chissà cosa per stare bene: basta essere nello stesso posto, anche solo camminando o chiacchierando."
       },
       {
         day: 14,
-        badge: "14 DICEMBRE • SFIDA",
+        badge: "📸 14 DICEMBRE • SFIDA",
         title: "Mandami una foto adesso",
         text: "La sfida di oggi è semplice: mandami su WhatsApp un selfie o una foto di quello che stai facendo in questo momento.",
         extraHTML: `
@@ -624,70 +776,70 @@
       },
       {
         day: 15,
-        badge: "15 DICEMBRE • CALORE",
+        badge: "❄️ 15 DICEMBRE • CALORE",
         title: "Un abbraccio lungo",
-        text: "Se potessi teletrasportarmi lì adesso, ti darei uno di quegli abbracci che sistemano tutta la giornata."
+        text: "Quando sarai qui ti darò uno di quegli abbracci lunghi che sistemano tutta la giornata."
       },
       {
         day: 16,
-        badge: "16 DICEMBRE • RICORDO",
+        badge: "🎄 16 DICEMBRE • RICORDO",
         title: "I nostri momenti",
         text: "Ogni volta che ripenso ai momenti passati insieme mi parte un sorriso automatico."
       },
       {
         day: 17,
-        badge: "17 DICEMBRE • BUONO SERATA",
-        title: "Maratona film o serie",
-        text: "Coperta, qualcosa di buono da mangiare e scelta completamente nelle tue mani.",
+        badge: "✨ 17 DICEMBRE • BUONO PROGRAMMA",
+        title: "Giornata o serata a modo tuo",
+        text: "Quando verrai ci organizziamo come preferisci tu: un giro, un locale, qualcosa di buono o un programma scelto da te.",
         extraHTML: `
           <div class="interactive-box">
-            <strong>🎬 Coupon Ufficiale #03</strong><br>
-            <span style="font-size:0.86rem;color:var(--text-muted);">Nessun veto: scegli tu cosa guardare.</span>
+            <strong>🎄 Coupon Natalizio #03</strong><br>
+            <span style="font-size:0.86rem;color:var(--text-muted);">Nessun veto: decidi tu il programma.</span>
           </div>
         `
       },
       {
         day: 18,
-        badge: "18 DICEMBRE • SPECIALE",
+        badge: "✨ 18 DICEMBRE • SPECIALE",
         title: "Un giorno importante",
-        text: "Oggi è un giorno speciale per me, e averlo condiviso con te lo rende ancora più bello."
+        text: "Oggi è un giorno speciale per me, e averti nel mio pensiero lo rende ancora più bello."
       },
       {
         day: 19,
-        badge: "19 DICEMBRE • SINCERITÀ",
+        badge: "🎄 19 DICEMBRE • SINCERITÀ",
         title: "Grazie di esserci",
         text: "Grazie per come sei, per la pazienza, per l'affetto e per il modo in cui rendi migliori le mie giornate."
       },
       {
         day: 20,
-        badge: "20 DICEMBRE • CONTO ALLA ROVESCIA",
-        title: "Mancano solo 4 giorni",
-        text: "Il Natale si avvicina, ma il pensiero più bello per me resta averti accanto."
+        badge: "❄️ 20 DICEMBRE • CONTO ALLA ROVESCIA",
+        title: "Sempre più vicini",
+        text: "Le feste si avvicinano e il conto alla rovescia per quando sarai qui con me si fa sempre più bello."
       },
       {
         day: 21,
-        badge: "21 DICEMBRE • INVERNO",
+        badge: "✨ 21 DICEMBRE • INVERNO",
         title: "Il giorno più corto dell'anno",
-        text: "Anche nella notte più lunga dell'anno, tu resti la mia luce preferita."
+        text: "Anche nelle giornate più corte e fredde dell'anno, tu resti la mia luce preferita."
       },
       {
         day: 22,
-        badge: "22 DICEMBRE • DESIDERIO",
+        badge: "🎄 22 DICEMBRE • DESIDERIO",
         title: "Un sogno per noi",
-        text: "Spero che nei prossimi mesi riusciremo a realizzare tanti altri progetti e momenti insieme."
+        text: "Spero che nei prossimi mesi riusciremo a realizzare tanti altri progetti e momenti insieme, a partire da quando verrai qui."
       },
       {
         day: 23,
-        badge: "23 DICEMBRE • VIGILIA DELLA VIGILIA",
-        title: "Quasi ci siamo",
-        text: "Domani si apre l'ultima casella: preparati perché il meglio deve ancora venire."
+        badge: "🎁 23 DICEMBRE • QUASI CI SIAMO",
+        title: "Manca pochissimo",
+        text: "Domani si apre l'ultima casella: preparati perché il bello sta per arrivare."
       },
       {
         day: 24,
-        badge: "24 DICEMBRE • BUON NATALE",
+        badge: "🎄 24 DICEMBRE • BUON NATALE",
         title: "Buon Natale, amore mio",
-        text: "Siamo arrivati alla fine di questo piccolo calendario, ma è solo un altro capitolo della nostra storia. Ti auguro un Natale pieno di serenità, sorrisi e tutto l'amore che meriti.",
-        quote: "«Il regalo più bello sotto l'albero non ha fiocchi né carta colorata: sei tu.»"
+        text: "Siamo arrivati all'ultima casella di questo calendario, e non vedo l'ora che arrivi il momento in cui verrai da me per vivere tutto dal vivo. Ti auguro feste piene di serenità e sorrisi.",
+        quote: "«Il regalo più bello non ha fiocchi né carta colorata: sei tu quando verrai qui.»"
       }
     ];
 
@@ -732,7 +884,7 @@
       const slide = slides[currentIndex];
       const unlocked = isDayUnlocked(slide.day);
 
-      dayIndicator.textContent = slide.day === 0 ? 'Copertina' : `Giorno ${slide.day} / 24`;
+      dayIndicator.textContent = slide.day === 0 ? '✦ Copertina' : `✦ Giorno ${slide.day} / 24`;
       progressFill.style.width = `${(currentIndex / 24) * 100}%`;
       prevBtn.disabled = currentIndex === 0;
       nextBtn.disabled = currentIndex === slides.length - 1;
@@ -749,12 +901,17 @@
             </div>
             <div class="card-footer">
               <span>Giorno ${slide.day} di 24</span>
-              <span>Dicembre</span>
+              <span>🎄 Dicembre</span>
             </div>
           </div>
         `;
         return;
       }
+
+      const sticker = slide.day > 0 ? stickerPool[slide.day - 1] : null;
+      const catFrameHTML = sticker
+        ? `<div class="slide-cat-frame" style="background-image:url('${sticker.img}');background-size:${sticker.size};background-position:${sticker.posX}% ${sticker.posY}%;"></div>`
+        : '';
 
       const quoteBlock = slide.quote
         ? `<div class="quote-box">${slide.quote}</div>`
@@ -766,13 +923,14 @@
             <span class="badge">${slide.badge}</span>
             <h1 class="slide-title">${slide.title}</h1>
             <div class="divider"></div>
+            ${catFrameHTML}
             <p class="slide-text">${slide.text}</p>
             ${quoteBlock}
             ${slide.extraHTML || ''}
           </div>
           <div class="card-footer">
             <span>${slide.day === 0 ? 'Inizio' : `Giorno ${slide.day} di 24`}</span>
-            <span>Dicembre</span>
+            <span>🎄 Dicembre</span>
           </div>
         </div>
       `;
@@ -820,7 +978,6 @@
       if (kissEl) kissEl.textContent = `${kissCount} 💋`;
     };
 
-    // Mappa dei 24 gattini collegata a IMG_4385.jpeg
     const mapModal = document.getElementById('map-modal');
     const catsGrid = document.getElementById('cats-grid');
 
@@ -868,7 +1025,6 @@
       if (e.target === mapModal) mapModal.classList.remove('open');
     });
 
-    // Effetto neve
     const canvas = document.getElementById('snow-canvas');
     const ctx = canvas.getContext('2d');
     let snowEnabled = true;
@@ -881,25 +1037,25 @@
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
-    for (let i = 0; i < 45; i++) {
+    for (let i = 0; i < 55; i++) {
       flakes.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: Math.random() * 2.3 + 0.8,
-        d: Math.random() * 0.8 + 0.3
+        r: Math.random() * 2.4 + 0.8,
+        d: Math.random() * 0.85 + 0.35
       });
     }
 
     function drawSnow() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       if (snowEnabled) {
-        ctx.fillStyle = 'rgba(255, 248, 240, 0.55)';
+        ctx.fillStyle = 'rgba(255, 248, 240, 0.65)';
         ctx.beginPath();
         for (const f of flakes) {
           ctx.moveTo(f.x, f.y);
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
           f.y += f.d;
-          f.x += Math.sin(f.y * 0.015) * 0.35;
+          f.x += Math.sin(f.y * 0.015) * 0.4;
           if (f.y > canvas.height) {
             f.y = -5;
             f.x = Math.random() * canvas.width;
