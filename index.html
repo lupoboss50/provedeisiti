@@ -277,20 +277,6 @@
       font-size: 0.85rem;
     }
 
-    /* Sticker natalizio in cornice dorata per ogni slide (esclusa la copertina) */
-    .slide-cat-frame {
-      width: 118px;
-      height: 118px;
-      margin: 0 auto 14px;
-      border-radius: 20px;
-      border: 2px solid var(--gold-light);
-      background-color: #fbf5ec;
-      background-repeat: no-repeat;
-      box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.45),
-        0 0 0 3px rgba(212, 166, 86, 0.25);
-    }
-
     .slide-text {
       font-size: 0.98rem;
       line-height: 1.6;
@@ -374,6 +360,25 @@
       font-weight: 700;
       color: var(--gold-light);
       margin: 6px 0 10px;
+    }
+
+    /* Gatto ritagliato posizionato in basso a destra nella slide */
+    .bottom-right-cat-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+
+    .bottom-right-cat {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 2px solid var(--gold-light);
+      box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.5),
+        0 0 0 3px rgba(212, 166, 86, 0.22);
     }
 
     .card-footer {
@@ -615,33 +620,14 @@
         : `https://wa.me/?text=${encoded}`;
     }
 
-    const stickerPool = (() => {
-      const list = [];
-      for (let i = 0; i < 16; i++) {
-        const c = i % 4;
-        const r = Math.floor(i / 4);
-        list.push({
-          img: 'gatti.JPG',
-          size: '400% 400%',
-          posX: (c * 100) / 3,
-          posY: (r * 100) / 3
-        });
+    // Tutti i 24 gatti (gatto1.jpg .. gatto24.jpg) in ordine casuale senza ripetizioni
+    const randomCatFiles = (() => {
+      const files = Array.from({ length: 24 }, (_, i) => `gatto${i + 1}.jpg`);
+      for (let i = files.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [files[i], files[j]] = [files[j], files[i]];
       }
-      for (let j = 0; j < 9; j++) {
-        const c = j % 3;
-        const r = Math.floor(j / 3);
-        list.push({
-          img: 'capibara.JPG',
-          size: '300% 300%',
-          posX: (c * 100) / 2,
-          posY: (r * 100) / 2
-        });
-      }
-      for (let k = list.length - 1; k > 0; k--) {
-        const rand = Math.floor(Math.random() * (k + 1));
-        [list[k], list[rand]] = [list[rand], list[k]];
-      }
-      return list.slice(0, 24);
+      return files;
     })();
 
     const slides = [
@@ -693,13 +679,13 @@
       {
         day: 5,
         badge: "🎄 5 DICEMBRE • PICCOLO QUIZ",
-        title: "Quanto ci conosciamo?",
-        text: "Vediamo se indovini al primo colpo: qual è la prima cosa che noto quando ti guardo?",
+        title: "I posti dove frequento più spesso",
+        text: "Metti alla prova la tua memoria: quali sono i posti dove frequento più spesso?",
         extraHTML: `
           <div class="interactive-box">
-            <button class="quiz-option" onclick="checkQuiz(this, false)">Come sei vestita</button>
-            <button class="quiz-option" onclick="checkQuiz(this, true)">Il tuo sorriso e i tuoi occhi</button>
-            <button class="quiz-option" onclick="checkQuiz(this, false)">L'ora sull'orologio</button>
+            <button class="quiz-option" onclick="checkQuiz(this, false)">Bagno</button>
+            <button class="quiz-option" onclick="checkQuiz(this, true)">Lidl</button>
+            <button class="quiz-option" onclick="checkQuiz(this, false)">Dentro la tua testa</button>
           </div>
         `
       },
@@ -908,9 +894,9 @@
         return;
       }
 
-      const sticker = slide.day > 0 ? stickerPool[slide.day - 1] : null;
-      const catFrameHTML = sticker
-        ? `<div class="slide-cat-frame" style="background-image:url('${sticker.img}');background-size:${sticker.size};background-position:${sticker.posX}% ${sticker.posY}%;"></div>`
+      const catFile = slide.day > 0 ? randomCatFiles[slide.day - 1] : null;
+      const catBottomRightHTML = catFile
+        ? `<div class="bottom-right-cat-wrap"><img class="bottom-right-cat" src="${catFile}" alt="Giorno ${slide.day}" /></div>`
         : '';
 
       const quoteBlock = slide.quote
@@ -923,10 +909,10 @@
             <span class="badge">${slide.badge}</span>
             <h1 class="slide-title">${slide.title}</h1>
             <div class="divider"></div>
-            ${catFrameHTML}
             <p class="slide-text">${slide.text}</p>
             ${quoteBlock}
             ${slide.extraHTML || ''}
+            ${catBottomRightHTML}
           </div>
           <div class="card-footer">
             <span>${slide.day === 0 ? 'Inizio' : `Giorno ${slide.day} di 24`}</span>
