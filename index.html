@@ -566,7 +566,7 @@
       content: "🔒";
       position: absolute;
       inset: 0;
-      background: rgba(18, 6, 8, 0.65);
+      background: rgba(18, 6, 8, 0.68);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -686,14 +686,45 @@
       margin-bottom: 12px;
     }
 
+    /* Schermata casella bloccata con cronometro */
     .locked-screen {
       text-align: center;
-      padding: 24px 10px;
+      padding: 20px 10px;
     }
 
     .locked-icon {
       font-size: 2.6rem;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+    }
+
+    .countdown-box {
+      margin: 16px auto 8px;
+      padding: 14px 12px;
+      border-radius: 16px;
+      background: rgba(212, 166, 86, 0.08);
+      border: 1px solid var(--gold);
+    }
+
+    .countdown-label {
+      font-size: 0.84rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .countdown-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .countdown-clock {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
     }
   </style>
 </head>
@@ -799,7 +830,8 @@
   </div>
 
   <script>
-    const PREVIEW_MODE = true;
+    // Impostato su false: i giorni futuri restano bloccati fino alla data reale di dicembre
+    const PREVIEW_MODE = false;
     const WHATSAPP_NUMBER = "393518209903";
     const CATCH_GAME_DAY = 11;
     const MOON_DAY = 18;
@@ -1034,6 +1066,7 @@
 
     let currentIndex = 0;
     let kissCount = parseInt(localStorage.getItem('advent_kisses') || '0', 10);
+    let countdownInterval = null;
 
     // Minigioco Acchiappa il gatto (alternanza 🐈‍⬛ e 🐈)
     let catchTimer = null;
@@ -1161,22 +1194,80 @@
     const prevBtn = document.getElementById('prev-btn');
     const nextBtn = document.getElementById('next-btn');
 
+    function getTargetDateForDay(day) {
+      const now = new Date();
+      let year = now.getFullYear();
+      if (now.getMonth() < 11) {
+        // Prima di dicembre: il prossimo dicembre è nell'anno corrente
+      }
+      return new Date(year, 11, day, 0, 0, 0, 0);
+    }
+
     function getUnlockedMaxDay() {
       if (PREVIEW_MODE) return 24;
       const now = new Date();
-      if (now.getMonth() === 11) return Math.min(now.getDate(), 24);
+      if (now.getMonth() === 11) {
+        return Math.min(now.getDate(), 24);
+      }
       return 0;
     }
 
     function getTodayDay() {
       const now = new Date();
       if (now.getMonth() === 11 && now.getDate() <= 24) return now.getDate();
-      return 1;
+      return 0;
     }
 
     function isDayUnlocked(day) {
       if (day === 0) return true;
       return day <= getUnlockedMaxDay();
+    }
+
+    function formatCountdown(targetDate) {
+      const now = new Date();
+      const diffMs = targetDate.getTime() - now.getTime();
+      if (diffMs <= 0) {
+        return { daysText: "Disponibile ora!", clockText: "00h : 00m : 00s" };
+      }
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      const daysText = days === 0
+        ? "Manca meno di 1 giorno"
+        : days === 1
+          ? "Manca 1 giorno"
+          : `Mancano ${days} giorni`;
+
+      const pad = (n) => String(n).padStart(2, '0');
+      const clockText = `${pad(hours)}h : ${pad(minutes)}m : ${pad(seconds)}s`;
+
+      return { daysText, clockText };
+    }
+
+    function startCountdownForDay(day) {
+      clearInterval(countdownInterval);
+      const targetDate = getTargetDateForDay(day);
+
+      const update = () => {
+        const mainEl = document.getElementById('countdown-main');
+        const clockEl = document.getElementById('countdown-clock');
+        if (!mainEl || !clockEl) return;
+
+        const { daysText, clockText } = formatCountdown(targetDate);
+        mainEl.textContent = daysText;
+        clockEl.textContent = clockText;
+
+        if (targetDate.getTime() <= Date.now()) {
+          clearInterval(countdownInterval);
+          renderSlide();
+        }
+      };
+
+      update();
+      countdownInterval = setInterval(update, 1000);
     }
 
     function renderDots() {
@@ -1190,6 +1281,7 @@
 
     function renderSlide() {
       stopCatchGame();
+      clearInterval(countdownInterval);
       const slide = slides[currentIndex];
       const unlocked = isDayUnlocked(slide.day);
 
@@ -1204,15 +1296,21 @@
             <span class="badge">${slide.badge}</span>
             <div class="locked-screen">
               <div class="locked-icon">🔒</div>
-              <h2 class="slide-title">Casella ancora chiusa</h2>
-              <p class="slide-text">Questa sorpresa si sbloccherà il <strong>${slide.day} Dicembre</strong>.</p>
+              <h2 class="slide-title">Casella non ancora disponibile</h2>
+              <p class="slide-text">Potrai aprirla dal <strong>${slide.day} Dicembre</strong>.</p>
+              <div class="countdown-box">
+                <div class="countdown-label">⏳ Tempo mancante</div>
+                <div class="countdown-main" id="countdown-main">...</div>
+                <div class="countdown-clock" id="countdown-clock">00h : 00m : 00s</div>
+              </div>
             </div>
             <div class="card-footer">
               <span>Giorno ${slide.day} di 24</span>
-              <span>🎄 Dicembre</span>
+              <span>🔒 Bloccato</span>
             </div>
           </div>
         `;
+        startCountdownForDay(slide.day);
         return;
       }
 
