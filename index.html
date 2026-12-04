@@ -133,15 +133,8 @@
     .top-controls {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 8px;
-    }
-
-    .day-indicator {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--gold-light);
-      white-space: nowrap;
     }
 
     .pill-group {
@@ -691,7 +684,6 @@
         <div class="progress-fill" id="progress-fill"></div>
       </div>
       <div class="top-controls">
-        <div class="day-indicator" id="day-indicator">✦ Copertina</div>
         <div class="pill-group">
           <button class="pill-btn" id="open-map-btn">Tutti i giorni</button>
           <button class="pill-btn" id="today-btn">Oggi</button>
@@ -805,7 +797,7 @@
         title: "A quale sto pensando?",
         text: "Ci sono tante canzoni che mi fanno venire in mente te, ma sono troppe da dedicare tutte: perciò lascio scegliere a te a quale sto pensando adesso.",
         extraHTML: `
-          <a class="action-btn" href="${getWhatsAppLink("Ho indovinato per il Giorno 2! Secondo me è: ")}" target="_blank" rel="noopener">
+          <a class="action-btn" href="${getWhatsAppLink('Ho indovinato per il Giorno 2! Secondo me è: ')}" target="_blank" rel="noopener">
             Indovina 💬
           </a>
         `
@@ -835,15 +827,15 @@
         text: "Tocca la tua risposta e inviamela direttamente su WhatsApp:",
         extraHTML: `
           <div class="interactive-box">
-            <a class="quiz-option" href="${getWhatsAppLink("Quiz Giorno 5 — Secondo me il posto dove frequenti più spesso è: Bagno 🚽")}" target="_blank" rel="noopener">
+            <a class="quiz-option" href="${getWhatsAppLink('Quiz Giorno 5 — Secondo me il posto dove frequenti più spesso è: Bagno')}" target="_blank" rel="noopener">
               <span>Bagno</span>
               <span class="send-tag">Invia 💬</span>
             </a>
-            <a class="quiz-option" href="${getWhatsAppLink("Quiz Giorno 5 — Secondo me il posto dove frequenti più spesso è: Lidl 🛒")}" target="_blank" rel="noopener">
+            <a class="quiz-option" href="${getWhatsAppLink('Quiz Giorno 5 — Secondo me il posto dove frequenti più spesso è: Lidl')}" target="_blank" rel="noopener">
               <span>Lidl</span>
               <span class="send-tag">Invia 💬</span>
             </a>
-            <a class="quiz-option" href="${getWhatsAppLink("Quiz Giorno 5 — Secondo me il posto dove frequenti più spesso è: Dentro la tua testa 🧠❤️")}" target="_blank" rel="noopener">
+            <a class="quiz-option" href="${getWhatsAppLink('Quiz Giorno 5 — Secondo me il posto dove frequenti più spesso è: Dentro la tua testa')}" target="_blank" rel="noopener">
               <span>Dentro la tua testa</span>
               <span class="send-tag">Invia 💬</span>
             </a>
@@ -916,7 +908,7 @@
         title: "Mandami una foto adesso",
         text: "La sfida di oggi è semplice: mandami su WhatsApp un selfie o una foto di quello che stai facendo in questo momento.",
         extraHTML: `
-          <a class="action-btn" href="${getWhatsAppLink("Ecco la mia foto per la sfida del Giorno 14! 📸")}" target="_blank" rel="noopener">
+          <a class="action-btn" href="${getWhatsAppLink('Ecco la mia foto per la sfida del Giorno 14!')}" target="_blank" rel="noopener">
             Invia su WhatsApp 📸
           </a>
         `
@@ -1097,7 +1089,6 @@
     };
 
     const viewport = document.getElementById('card-viewport');
-    const dayIndicator = document.getElementById('day-indicator');
     const progressFill = document.getElementById('progress-fill');
     const dotsBar = document.getElementById('dots-bar');
     const prevBtn = document.getElementById('prev-btn');
@@ -1135,7 +1126,6 @@
       const slide = slides[currentIndex];
       const unlocked = isDayUnlocked(slide.day);
 
-      dayIndicator.textContent = slide.day === 0 ? '✦ Copertina' : `✦ Giorno ${slide.day} / 24`;
       progressFill.style.width = `${(currentIndex / 24) * 100}%`;
       prevBtn.disabled = currentIndex === 0;
       nextBtn.disabled = currentIndex === slides.length - 1;
@@ -1290,28 +1280,4 @@
       moonModal.classList.remove('open');
     });
 
-    [mapModal, catchModal, moonModal].forEach((m) => {
-      m.addEventListener('click', (e) => {
-        if (e.target === m) {
-          if (m === catchModal) stopCatchGame();
-          m.classList.remove('open');
-        }
-      });
-    });
-
-    // Effetto neve
-    const canvas = document.getElementById('snow-canvas');
-    const ctx = canvas.getContext('2d');
-    let snowEnabled = true;
-    let flakes = [];
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    for (let i = 0; i < 55; i++) {
-      flakes.push({
-        x: Math.random() * canvas
+    [mapModal, catchModal, moonModal].forEach
