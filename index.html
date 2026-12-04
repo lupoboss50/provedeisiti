@@ -471,7 +471,7 @@
       background: linear-gradient(90deg, var(--gold), var(--gold-light));
     }
 
-    /* Modali (Mappa, Minigioco Gatti, Finestra Luna) */
+    /* Modali (Mappa, Minigioco Gatti, Finestra Luna, Finestra Tramonti) */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -637,15 +637,39 @@
       margin-bottom: 8px;
     }
 
-    /* Finestra modale della Luna */
+    /* Finestre modali Luna e Tramonti */
     .moon-photo {
       width: 100%;
       max-height: 260px;
       object-fit: cover;
       border-radius: 18px;
       border: 1.5px solid var(--gold-light);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+    }
+
+    .sunset-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sunset-nav-btn {
+      padding: 7px 12px;
+      border-radius: 99px;
+      background: rgba(212, 166, 86, 0.12);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sunset-counter {
+      font-size: 0.8rem;
+      color: var(--text-muted);
     }
 
     .moon-quote {
@@ -753,11 +777,37 @@
     </div>
   </div>
 
+  <!-- Modale dei Tramonti (Giorno 21) -->
+  <div class="modal-overlay" id="sunset-modal">
+    <div class="modal-card">
+      <div class="modal-ribbon"></div>
+      <div class="modal-header">
+        <h2 class="modal-title">🌅 Sempre nei miei pensieri</h2>
+        <button class="close-btn" id="close-sunset-btn">✕</button>
+      </div>
+      <img class="moon-photo" id="sunset-photo" src="tramonto1.jpg" alt="Tramonto" />
+      <div class="sunset-controls">
+        <button class="sunset-nav-btn" onclick="changeSunset(-1)">← Foto</button>
+        <span class="sunset-counter" id="sunset-counter">1 / 2</span>
+        <button class="sunset-nav-btn" onclick="changeSunset(1)">Foto →</button>
+      </div>
+      <div class="moon-quote">
+        «Ci sono momenti in cui il pensiero va subito a te: ogni volta che guardo questi tramonti, ci sei sempre tu nella mia testa.»
+      </div>
+      <button class="back-cover-btn" id="close-sunset-bottom-btn">Chiudi</button>
+    </div>
+  </div>
+
   <script>
     const PREVIEW_MODE = true;
     const WHATSAPP_NUMBER = "393518209903";
     const CATCH_GAME_DAY = 11;
     const MOON_DAY = 18;
+    const SUNSET_DAY = 21;
+
+    // Foto tramonti compatibili con tutti i browser (.jpg / .JPG)
+    const sunsetPhotos = ["tramonto1.jpg", "tramonto4.JPG"];
+    let sunsetIndex = 0;
 
     function getWhatsAppLink(message) {
       const encoded = encodeURIComponent(message);
@@ -1088,6 +1138,23 @@
       document.getElementById('moon-modal').classList.add('open');
     };
 
+    window.changeSunset = function(step) {
+      sunsetIndex = (sunsetIndex + step + sunsetPhotos.length) % sunsetPhotos.length;
+      const imgEl = document.getElementById('sunset-photo');
+      const counterEl = document.getElementById('sunset-counter');
+      if (imgEl) imgEl.src = sunsetPhotos[sunsetIndex];
+      if (counterEl) counterEl.textContent = `${sunsetIndex + 1} / ${sunsetPhotos.length}`;
+    };
+
+    window.openSunsetModal = function() {
+      sunsetIndex = 0;
+      const imgEl = document.getElementById('sunset-photo');
+      const counterEl = document.getElementById('sunset-counter');
+      if (imgEl) imgEl.src = sunsetPhotos[0];
+      if (counterEl) counterEl.textContent = `1 / ${sunsetPhotos.length}`;
+      document.getElementById('sunset-modal').classList.add('open');
+    };
+
     const viewport = document.getElementById('card-viewport');
     const progressFill = document.getElementById('progress-fill');
     const dotsBar = document.getElementById('dots-bar');
@@ -1156,6 +1223,8 @@
         secretTriggerHTML = `<button class="secret-emoji-btn" onclick="openCatchModal()" aria-label="Apri minigioco">🐈</button>`;
       } else if (slide.day === MOON_DAY) {
         secretTriggerHTML = `<button class="secret-emoji-btn" onclick="openMoonModal()" aria-label="Guarda la luna">🌕</button>`;
+      } else if (slide.day === SUNSET_DAY) {
+        secretTriggerHTML = `<button class="secret-emoji-btn" onclick="openSunsetModal()" aria-label="Guarda i tramonti">🌅</button>`;
       }
 
       const catBottomRightHTML = catFile
@@ -1225,6 +1294,7 @@
     const mapModal = document.getElementById('map-modal');
     const catchModal = document.getElementById('catch-modal');
     const moonModal = document.getElementById('moon-modal');
+    const sunsetModal = document.getElementById('sunset-modal');
     const catsGrid = document.getElementById('cats-grid');
 
     function buildCatsGrid() {
@@ -1280,7 +1350,15 @@
       moonModal.classList.remove('open');
     });
 
-    [mapModal, catchModal, moonModal].forEach((m) => {
+    document.getElementById('close-sunset-btn').addEventListener('click', () => {
+      sunsetModal.classList.remove('open');
+    });
+
+    document.getElementById('close-sunset-bottom-btn').addEventListener('click', () => {
+      sunsetModal.classList.remove('open');
+    });
+
+    [mapModal, catchModal, moonModal, sunsetModal].forEach((m) => {
       m.addEventListener('click', (e) => {
         if (e.target === m) {
           if (m === catchModal) stopCatchGame();
