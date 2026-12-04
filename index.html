@@ -1280,4 +1280,66 @@
       moonModal.classList.remove('open');
     });
 
-    [mapModal, catchModal, moonModal].forEach
+    [mapModal, catchModal, moonModal].forEach((m) => {
+      m.addEventListener('click', (e) => {
+        if (e.target === m) {
+          if (m === catchModal) stopCatchGame();
+          m.classList.remove('open');
+        }
+      });
+    });
+
+    // Effetto neve
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let snowEnabled = true;
+    let flakes = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 55; i++) {
+      flakes.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.4 + 0.8,
+        d: Math.random() * 0.85 + 0.35
+      });
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (snowEnabled) {
+        ctx.fillStyle = 'rgba(255, 248, 240, 0.65)';
+        ctx.beginPath();
+        for (const f of flakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.d;
+          f.x += Math.sin(f.y * 0.015) * 0.4;
+          if (f.y > canvas.height) {
+            f.y = -5;
+            f.x = Math.random() * canvas.width;
+          }
+        }
+        ctx.fill();
+      }
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+
+    const snowBtn = document.getElementById('snow-btn');
+    snowBtn.addEventListener('click', () => {
+      snowEnabled = !snowEnabled;
+      canvas.classList.toggle('off', !snowEnabled);
+      snowBtn.textContent = snowEnabled ? 'Neve: ON' : 'Neve: OFF';
+    });
+
+    renderSlide();
+  </script>
+</body>
+</html>
