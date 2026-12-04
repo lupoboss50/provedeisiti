@@ -10,14 +10,14 @@
   <style>
     :root {
       --bg-dark: #160709;
-      --bg-card: #280d11;
-      --bg-card-soft: #351318;
+      --bg-card-top: #381116;
+      --bg-card-bottom: #1d090c;
       --gold: #d4a656;
       --gold-light: #f0cf8e;
-      --red-accent: #a81c28;
+      --red-badge: #421217;
       --text-main: #fdf7f2;
-      --text-muted: #d5c1ba;
-      --border-gold: rgba(212, 166, 86, 0.35);
+      --text-muted: #d8c6be;
+      --border-gold: rgba(212, 166, 86, 0.42);
     }
 
     * {
@@ -31,23 +31,26 @@
       height: 100%;
       width: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at top, #361116 0%, var(--bg-dark) 75%);
+      background: radial-gradient(circle at 50% 0%, #3a1116 0%, var(--bg-dark) 75%);
       color: var(--text-main);
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    /* Neve canvas */
     #snow-canvas {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 5;
+      z-index: 2;
+      transition: opacity 0.3s ease;
     }
 
-    /* App Shell */
+    #snow-canvas.off {
+      opacity: 0;
+    }
+
     .app {
       position: relative;
-      z-index: 10;
+      z-index: 5;
       height: 100dvh;
       max-width: 460px;
       margin: 0 auto;
@@ -56,7 +59,7 @@
       padding: 14px 16px 18px;
     }
 
-    /* Barra superiore */
+    /* Header */
     .top-bar {
       display: flex;
       flex-direction: column;
@@ -88,7 +91,7 @@
     }
 
     .day-indicator {
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--text-muted);
       white-space: nowrap;
@@ -101,12 +104,12 @@
     }
 
     .pill-btn {
-      background: rgba(40, 13, 17, 0.85);
+      background: rgba(34, 11, 14, 0.88);
       border: 1px solid var(--border-gold);
       color: var(--text-main);
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 99px;
       cursor: pointer;
       transition: transform 0.15s ease, background 0.2s ease;
@@ -116,7 +119,7 @@
       transform: scale(0.95);
     }
 
-    /* Card principale */
+    /* Card con cornice dorata */
     .card-viewport {
       flex: 1;
       position: relative;
@@ -127,84 +130,74 @@
 
     .slide-card {
       width: 100%;
-      background: linear-gradient(165deg, rgba(48, 17, 22, 0.94) 0%, rgba(27, 15, 16, 0.96) 100%);
+      background: linear-gradient(170deg, rgba(62, 20, 25, 0.92) 0%, rgba(31, 10, 13, 0.96) 55%, rgba(22, 8, 10, 0.98) 100%);
       border: 1px solid var(--border-gold);
       border-radius: 26px;
       padding: 24px 20px 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(212, 166, 86, 0.12);
       overflow-y: auto;
-      animation: fadeSlide 0.28s ease;
+      animation: fadeSlide 0.26s ease;
     }
 
     @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      from { opacity: 0; transform: translateY(7px) scale(0.99); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .badge {
       display: inline-block;
       align-self: flex-start;
-      background: rgba(168, 28, 40, 0.45);
-      border: 1px solid rgba(212, 166, 86, 0.45);
+      background: var(--red-badge);
+      border: 1px solid rgba(212, 166, 86, 0.35);
       color: var(--gold-light);
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 5px 12px;
+      padding: 6px 13px;
       border-radius: 99px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .slide-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.05rem;
+      font-size: 2.15rem;
       line-height: 1.12;
       font-weight: 700;
       color: var(--text-main);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .divider {
-      width: 48px;
+      width: 46px;
       height: 2px;
       background: var(--gold);
       border-radius: 2px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .slide-text {
-      font-size: 0.98rem;
-      line-height: 1.6;
+      font-size: 1rem;
+      line-height: 1.62;
       color: var(--text-muted);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .quote-box {
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(0, 0, 0, 0.26);
       border-left: 3px solid var(--gold);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 14px 16px;
       margin-bottom: 18px;
       font-style: italic;
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       line-height: 1.55;
       color: var(--text-main);
     }
 
-    .quote-author {
-      display: block;
-      margin-top: 8px;
-      font-style: normal;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--gold-light);
-    }
-
-    /* Bottoni azione interni */
     .action-btn {
       display: inline-flex;
       align-items: center;
@@ -212,15 +205,15 @@
       gap: 8px;
       width: 100%;
       padding: 15px 18px;
-      background: linear-gradient(135deg, var(--gold) 0%, #c08e3c 100%);
-      color: #1c0b0d;
+      background: linear-gradient(135deg, var(--gold) 0%, #c2913e 100%);
+      color: #1c090b;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 1rem;
       border: none;
       border-radius: 16px;
       cursor: pointer;
       text-decoration: none;
-      box-shadow: 0 8px 20px rgba(212, 166, 86, 0.25);
+      box-shadow: 0 8px 22px rgba(212, 166, 86, 0.22);
       transition: transform 0.15s ease;
       margin-top: 6px;
     }
@@ -229,10 +222,9 @@
       transform: scale(0.97);
     }
 
-    /* Box interattivi (Quiz, Coupon, Baci) */
     .interactive-box {
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(212, 166, 86, 0.22);
+      border: 1px solid rgba(212, 166, 86, 0.28);
       border-radius: 16px;
       padding: 14px;
       margin-bottom: 14px;
@@ -242,12 +234,12 @@
       display: block;
       width: 100%;
       text-align: left;
-      background: rgba(40, 13, 17, 0.9);
+      background: rgba(34, 11, 14, 0.9);
       border: 1px solid var(--border-gold);
       color: var(--text-main);
       padding: 11px 14px;
       border-radius: 12px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       margin-top: 8px;
       cursor: pointer;
     }
@@ -265,7 +257,7 @@
     .kiss-display {
       text-align: center;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.2rem;
+      font-size: 2.3rem;
       font-weight: 700;
       color: var(--gold-light);
       margin: 6px 0 10px;
@@ -277,8 +269,8 @@
       align-items: center;
       padding-top: 12px;
       margin-top: auto;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.78rem;
+      border-top: 1px solid rgba(212, 166, 86, 0.14);
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
@@ -295,10 +287,10 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: rgba(40, 13, 17, 0.9);
+      background: rgba(34, 11, 14, 0.9);
       border: 1px solid var(--border-gold);
       color: var(--gold-light);
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -315,7 +307,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
       flex-wrap: wrap;
       flex: 1;
     }
@@ -324,16 +316,16 @@
       width: 6px;
       height: 6px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.24);
       transition: all 0.2s ease;
     }
 
     .dot.active {
-      width: 18px;
+      width: 20px;
       background: var(--gold);
     }
 
-    /* Modale Mappa dei 24 Giorni con i Gattini */
+    /* Modale Mappa dei 24 Gattini con cornice dorata */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -355,7 +347,7 @@
       max-width: 410px;
       max-height: 90dvh;
       overflow-y: auto;
-      background: linear-gradient(170deg, #331015 0%, #1c070a 100%);
+      background: linear-gradient(170deg, #3a1217 0%, #190608 100%);
       border: 1px solid var(--gold);
       border-radius: 24px;
       padding: 18px 16px;
@@ -371,7 +363,7 @@
 
     .modal-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       font-weight: 700;
       color: var(--text-main);
     }
@@ -385,7 +377,6 @@
       padding: 4px 8px;
     }
 
-    /* Griglia 4 colonne x 6 righe = 24 gattini da IMG_4385.jpeg (matrice 5x5) */
     .cats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -398,14 +389,13 @@
       aspect-ratio: 1 / 1;
       width: 100%;
       border-radius: 14px;
-      border: 1.5px solid rgba(212, 166, 86, 0.45);
+      border: 1.5px solid var(--border-gold);
       background-color: #fff;
       background-image: url('IMG_4385.jpeg');
       background-size: 500% 500%;
       background-repeat: no-repeat;
       cursor: pointer;
       overflow: hidden;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
       transition: transform 0.14s ease, border-color 0.2s ease;
     }
 
@@ -414,8 +404,8 @@
     }
 
     .cat-btn.today {
-      border: 2.5px solid #ff3b4e;
-      box-shadow: 0 0 12px rgba(255, 59, 78, 0.65);
+      border: 2.5px solid var(--gold-light);
+      box-shadow: 0 0 12px rgba(240, 207, 142, 0.65);
     }
 
     .cat-btn.locked::after {
@@ -433,15 +423,14 @@
       width: 100%;
       padding: 12px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-gold);
       color: var(--text-main);
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       cursor: pointer;
     }
 
-    /* Schermata Giorno Bloccato */
     .locked-screen {
       text-align: center;
       padding: 24px 10px;
@@ -458,7 +447,6 @@
   <canvas id="snow-canvas"></canvas>
 
   <div class="app">
-    <!-- Header -->
     <div class="top-bar">
       <div class="progress-track">
         <div class="progress-fill" id="progress-fill"></div>
@@ -473,12 +461,8 @@
       </div>
     </div>
 
-    <!-- Card Centrale -->
-    <div class="card-viewport" id="card-viewport">
-      <!-- Contenuto generato via JS -->
-    </div>
+    <div class="card-viewport" id="card-viewport"></div>
 
-    <!-- Navigazione Inferiore -->
     <div class="bottom-nav">
       <button class="nav-circle" id="prev-btn" aria-label="Precedente">←</button>
       <div class="dots-bar" id="dots-bar"></div>
@@ -486,7 +470,6 @@
     </div>
   </div>
 
-  <!-- Modale Mappa dei 24 Gattini -->
   <div class="modal-overlay" id="map-modal">
     <div class="modal-card">
       <div class="modal-header">
@@ -499,16 +482,8 @@
   </div>
 
   <script>
-    // ==========================================
-    // CONFIGURAZIONE PRINCIPALE
-    // ==========================================
-    // Metti true per testare tutti i 24 giorni liberamente.
-    // Metti false quando vuoi che si aprano solo giorno per giorno a Dicembre.
     const PREVIEW_MODE = true;
-
-    // Inserisci il tuo numero WhatsApp con prefisso internazionale senza + (es: "393331234567" o "4915112345678")
-    // Se lasci vuoto "", aprirà comunque WhatsApp con il messaggio pronto da inviare.
-    const WHATSAPP_NUMBER = "";
+    const WHATSAPP_NUMBER = ""; // Metti qui il tuo numero con prefisso senza + (es. "393331234567" o "4915112345678")
 
     function getWhatsAppLink(message) {
       const encoded = encodeURIComponent(message);
@@ -517,9 +492,6 @@
         : `https://wa.me/?text=${encoded}`;
     }
 
-    // ==========================================
-    // CONTENUTI DELLE SLIDE (0 = Copertina, 1..24 = Giorni)
-    // ==========================================
     const slides = [
       {
         day: 0,
@@ -533,8 +505,8 @@
       {
         day: 1,
         badge: "1 DICEMBRE • INIZIO",
-        title: "Si comincia da qui",
-        text: "Ogni casella di questo calendario nasconde una piccola sorpresa, un pensiero o qualcosa che parla di noi. Apri un giorno alla volta e prenditi un minuto tutto per te.",
+        title: "Il primo giorno del nostro dicembre",
+        text: "Non servono grandi frasi per iniziare: volevo solo che ogni giorno di questo mese avesse un piccolo pensiero dedicato a te.",
         quote: "«Le cose più belle non sono quelle che si comprano, ma quelle che ti fanno sentire pensata anche quando siamo lontani.»"
       },
       {
@@ -543,7 +515,7 @@
         title: "A quale sto pensando?",
         text: "Ci sono tante canzoni che mi fanno venire in mente te, ma sono troppe da dedicare tutte: perciò lascio scegliere a te a quale sto pensando adesso.",
         extraHTML: `
-          <a class="action-btn" href="${getWhatsAppLink("Ho indovinato la canzone per il Giorno 2! Secondo me è: ")}" target="_blank" rel="noopener">
+          <a class="action-btn" href="${getWhatsAppLink("Ho indovinato per il Giorno 2! Secondo me è: ")}" target="_blank" rel="noopener">
             Indovina 💬
           </a>
         `
@@ -552,18 +524,17 @@
         day: 3,
         badge: "3 DICEMBRE • PENSIERO",
         title: "Quando il tempo vola",
-        text: "Quando sto bene con te le ore passano senza che me ne accorga. Non serve fare grandi cose: basta avere la tua presenza per sentirmi subito nel posto giusto.",
-        quote: "«Ci sono persone che ti cambiano la giornata solo con un messaggio o con uno sguardo.»"
+        text: "Quando sto bene con te le ore passano senza che me ne accorga. Non serve fare grandi cose: basta avere la tua presenza per sentirmi subito nel posto giusto."
       },
       {
         day: 4,
         badge: "4 DICEMBRE • BUONO REGALO",
         title: "Un desiderio a tua scelta",
-        text: "Oggi niente regole: hai appena sbloccato un buono valido per una serata organizzata interamente come vuoi tu (film, cibo, uscita o coccole sul divano).",
+        text: "Oggi niente regole: hai appena sbloccato un buono valido per una serata organizzata interamente come vuoi tu.",
         extraHTML: `
           <div class="interactive-box">
             <strong>🎟️ Coupon Ufficiale #01</strong><br>
-            <span style="font-size:0.85rem;color:var(--text-muted);">Valido sempre, senza scadenza. Basta uno screenshot per riscattarlo.</span>
+            <span style="font-size:0.86rem;color:var(--text-muted);">Valido sempre, senza scadenza. Basta uno screenshot per riscattarlo.</span>
           </div>
         `
       },
@@ -573,7 +544,7 @@
         title: "Quanto ci conosciamo?",
         text: "Vediamo se indovini al primo colpo: qual è la prima cosa che noto quando ti guardo?",
         extraHTML: `
-          <div class="interactive-box" id="quiz-5">
+          <div class="interactive-box">
             <button class="quiz-option" onclick="checkQuiz(this, false)">Come sei vestita</button>
             <button class="quiz-option" onclick="checkQuiz(this, true)">Il tuo sorriso e i tuoi occhi</button>
             <button class="quiz-option" onclick="checkQuiz(this, false)">L'ora sull'orologio</button>
@@ -618,7 +589,7 @@
         extraHTML: `
           <div class="interactive-box">
             <strong>🍫 Coupon Ufficiale #02</strong><br>
-            <span style="font-size:0.85rem;color:var(--text-muted);">Validità immediata: scegli tu dove e quando.</span>
+            <span style="font-size:0.86rem;color:var(--text-muted);">Validità immediata: scegli tu dove e quando.</span>
           </div>
         `
       },
@@ -667,11 +638,11 @@
         day: 17,
         badge: "17 DICEMBRE • BUONO SERATA",
         title: "Maratona film o serie",
-        text: "Coperta, qualcosa di buono da mangiare e telecomando completamente nelle tue mani.",
+        text: "Coperta, qualcosa di buono da mangiare e scelta completamente nelle tue mani.",
         extraHTML: `
           <div class="interactive-box">
             <strong>🎬 Coupon Ufficiale #03</strong><br>
-            <span style="font-size:0.85rem;color:var(--text-muted);">Nessun veto sul film: scegli tu il titolo.</span>
+            <span style="font-size:0.86rem;color:var(--text-muted);">Nessun veto: scegli tu cosa guardare.</span>
           </div>
         `
       },
@@ -691,7 +662,7 @@
         day: 20,
         badge: "20 DICEMBRE • CONTO ALLA ROVESCIA",
         title: "Mancano solo 4 giorni",
-        text: "Il Natale si avvicina, ma il regalo più bello per me resta averti accanto."
+        text: "Il Natale si avvicina, ma il pensiero più bello per me resta averti accanto."
       },
       {
         day: 21,
@@ -703,7 +674,7 @@
         day: 22,
         badge: "22 DICEMBRE • DESIDERIO",
         title: "Un sogno per noi",
-        text: "Spero che nei prossimi mesi riusciremo a realizzare tanti altri progetti e viaggi insieme."
+        text: "Spero che nei prossimi mesi riusciremo a realizzare tanti altri progetti e momenti insieme."
       },
       {
         day: 23,
@@ -715,14 +686,11 @@
         day: 24,
         badge: "24 DICEMBRE • BUON NATALE",
         title: "Buon Natale, amore mio",
-        text: "Siamo arrivati alla fine di questo piccolo calendario, ma è solo un altro capitolo della nostra storia. Ti auguro un Natale pieno di serenità, sorrisi e tutto l'amore che meriti. Ti voglio un bene infinito.",
+        text: "Siamo arrivati alla fine di questo piccolo calendario, ma è solo un altro capitolo della nostra storia. Ti auguro un Natale pieno di serenità, sorrisi e tutto l'amore che meriti.",
         quote: "«Il regalo più bello sotto l'albero non ha fiocchi né carta colorata: sei tu.»"
       }
     ];
 
-    // ==========================================
-    // STATO E LOGICA DI NAVIGAZIONE
-    // ==========================================
     let currentIndex = 0;
     let kissCount = parseInt(localStorage.getItem('advent_kisses') || '0', 10);
 
@@ -736,17 +704,13 @@
     function getUnlockedMaxDay() {
       if (PREVIEW_MODE) return 24;
       const now = new Date();
-      const month = now.getMonth(); // 11 = Dicembre
-      const date = now.getDate();
-      if (month === 11) return Math.min(date, 24);
+      if (now.getMonth() === 11) return Math.min(now.getDate(), 24);
       return 0;
     }
 
     function getTodayDay() {
       const now = new Date();
-      if (now.getMonth() === 11 && now.getDate() <= 24) {
-        return now.getDate();
-      }
+      if (now.getMonth() === 11 && now.getDate() <= 24) return now.getDate();
       return 1;
     }
 
@@ -781,7 +745,7 @@
             <div class="locked-screen">
               <div class="locked-icon">🔒</div>
               <h2 class="slide-title">Casella ancora chiusa</h2>
-              <p class="slide-text">Questa sorpresa si sbloccherà il <strong>${slide.day} Dicembre</strong>. Torna quel giorno per aprirla!</p>
+              <p class="slide-text">Questa sorpresa si sbloccherà il <strong>${slide.day} Dicembre</strong>.</p>
             </div>
             <div class="card-footer">
               <span>Giorno ${slide.day} di 24</span>
@@ -793,7 +757,7 @@
       }
 
       const quoteBlock = slide.quote
-        ? `<div class="quote-box">${slide.quote}${slide.quoteAuthor ? `<span class="quote-author">${slide.quoteAuthor}</span>` : ''}</div>`
+        ? `<div class="quote-box">${slide.quote}</div>`
         : '';
 
       viewport.innerHTML = `
@@ -814,9 +778,7 @@
       `;
 
       const kissEl = document.getElementById('kiss-count');
-      if (kissEl) {
-        kissEl.textContent = `${kissCount} 💋`;
-      }
+      if (kissEl) kissEl.textContent = `${kissCount} 💋`;
     }
 
     function goToSlide(index) {
@@ -832,7 +794,6 @@
       goToSlide(getTodayDay());
     });
 
-    // Swipe touch su smartphone
     let touchStartX = 0;
     viewport.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].screenX;
@@ -846,12 +807,9 @@
       }
     }, { passive: true });
 
-    // Interazioni interne
     window.checkQuiz = function(btn, isCorrect) {
       const parent = btn.parentElement;
-      parent.querySelectorAll('.quiz-option').forEach(b => {
-        b.classList.remove('correct', 'wrong');
-      });
+      parent.querySelectorAll('.quiz-option').forEach(b => b.classList.remove('correct', 'wrong'));
       btn.classList.add(isCorrect ? 'correct' : 'wrong');
     };
 
@@ -862,9 +820,7 @@
       if (kissEl) kissEl.textContent = `${kissCount} 💋`;
     };
 
-    // ==========================================
-    // MAPPA DEI 24 GATTINI (IMG_4385.jpeg)
-    // ==========================================
+    // Mappa dei 24 gattini collegata a IMG_4385.jpeg
     const mapModal = document.getElementById('map-modal');
     const catsGrid = document.getElementById('cats-grid');
 
@@ -883,9 +839,7 @@
         const idx = day - 1;
         const col = idx % 5;
         const row = Math.floor(idx / 5);
-        const posX = (col * 100) / 4;
-        const posY = (row * 100) / 4;
-        btn.style.backgroundPosition = `${posX}% ${posY}%`;
+        btn.style.backgroundPosition = `${(col * 100) / 4}% ${(row * 100) / 4}%`;
 
         btn.addEventListener('click', () => {
           mapModal.classList.remove('open');
@@ -914,9 +868,7 @@
       if (e.target === mapModal) mapModal.classList.remove('open');
     });
 
-    // ==========================================
-    // EFFETTO NEVE LEGGERO
-    // ==========================================
+    // Effetto neve
     const canvas = document.getElementById('snow-canvas');
     const ctx = canvas.getContext('2d');
     let snowEnabled = true;
@@ -933,7 +885,7 @@
       flakes.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: Math.random() * 2.4 + 0.8,
+        r: Math.random() * 2.3 + 0.8,
         d: Math.random() * 0.8 + 0.3
       });
     }
@@ -962,6 +914,7 @@
     const snowBtn = document.getElementById('snow-btn');
     snowBtn.addEventListener('click', () => {
       snowEnabled = !snowEnabled;
+      canvas.classList.toggle('off', !snowEnabled);
       snowBtn.textContent = snowEnabled ? 'Neve: ON' : 'Neve: OFF';
     });
 
