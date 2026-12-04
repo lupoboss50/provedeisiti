@@ -441,3 +441,877 @@
       height: 44px;
       border-radius: 50%;
       background: rgba(42, 12, 16, 0.92);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .nav-circle:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .dots-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.24);
+      transition: all 0.2s ease;
+    }
+
+    .dot.active {
+      width: 20px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    }
+
+    /* Modali (Mappa, Minigioco Gatti, Finestra Luna) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(10, 3, 5, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 410px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: linear-gradient(170deg, #42141a 0%, #190608 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 24px;
+      padding: 18px 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 0 3px rgba(212, 166, 86, 0.14);
+    }
+
+    .modal-ribbon {
+      height: 4px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--crimson), var(--gold-light), var(--gold-dark));
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--gold-light);
+      font-size: 1.4rem;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .cats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .cat-btn {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      border-radius: 14px;
+      border: 1.5px solid var(--gold);
+      background-color: #fff;
+      background-image: url('IMG_4385.jpeg');
+      background-size: 500% 500%;
+      background-repeat: no-repeat;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 0 0 2px rgba(245, 216, 152, 0.35);
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+
+    .cat-btn:active {
+      transform: scale(0.93);
+    }
+
+    .cat-btn.today {
+      border: 2.5px solid var(--gold-light);
+      box-shadow: 0 0 14px rgba(245, 216, 152, 0.75);
+    }
+
+    .cat-btn.locked::after {
+      content: "🔒";
+      position: absolute;
+      inset: 0;
+      background: rgba(18, 6, 8, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .back-cover-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(212, 166, 86, 0.08);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* Minigioco Acchiappa il gatto nella modale */
+    .catch-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .catch-arena {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      border-radius: 18px;
+      border: 1.5px solid var(--gold);
+      background: radial-gradient(circle at center, rgba(143, 20, 30, 0.34), rgba(20, 6, 8, 0.92));
+      overflow: hidden;
+      margin-bottom: 10px;
+      touch-action: manipulation;
+    }
+
+    .catch-target {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-light);
+      background: rgba(42, 12, 16, 0.92);
+      font-size: 2.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+      transition: top 0.14s ease, left 0.14s ease, transform 0.1s ease;
+    }
+
+    .catch-target:active {
+      transform: scale(0.84);
+    }
+
+    .catch-result {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      min-height: 22px;
+      margin-bottom: 8px;
+    }
+
+    /* Finestra modale della Luna */
+    .moon-photo {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 1.5px solid var(--gold-light);
+      margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+    }
+
+    .moon-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.38rem;
+      line-height: 1.45;
+      font-style: italic;
+      text-align: center;
+      color: var(--text-main);
+      background: rgba(212, 166, 86, 0.08);
+      border: 1px solid rgba(212, 166, 86, 0.35);
+      border-radius: 16px;
+      padding: 16px 14px;
+      margin-bottom: 12px;
+    }
+
+    .locked-screen {
+      text-align: center;
+      padding: 24px 10px;
+    }
+
+    .locked-icon {
+      font-size: 2.6rem;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="snow-canvas"></canvas>
+
+  <div class="app">
+    <div class="top-bar">
+      <div class="festive-ribbon"></div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="top-controls">
+        <div class="day-indicator" id="day-indicator">✦ Copertina</div>
+        <div class="pill-group">
+          <button class="pill-btn" id="open-map-btn">Tutti i giorni</button>
+          <button class="pill-btn" id="today-btn">Oggi</button>
+          <button class="pill-btn" id="snow-btn">Neve: ON</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-viewport" id="card-viewport"></div>
+
+    <div class="bottom-nav">
+      <button class="nav-circle" id="prev-btn" aria-label="Precedente">←</button>
+      <div class="dots-bar" id="dots-bar"></div>
+      <button class="nav-circle" id="next-btn" aria-label="Successivo">→</button>
+    </div>
+  </div>
+
+  <!-- Modale Mappa dei 24 Giorni -->
+  <div class="modal-overlay" id="map-modal">
+    <div class="modal-card">
+      <div class="modal-ribbon"></div>
+      <div class="modal-header">
+        <h2 class="modal-title">🎄 Mappa dei 24 Giorni</h2>
+        <button class="close-btn" id="close-map-btn">✕</button>
+      </div>
+      <div class="cats-grid" id="cats-grid"></div>
+      <button class="back-cover-btn" id="back-cover-btn">Torna alla Copertina</button>
+    </div>
+  </div>
+
+  <!-- Modale Minigioco Acchiappa il Gatto (Giorno 11) -->
+  <div class="modal-overlay" id="catch-modal">
+    <div class="modal-card">
+      <div class="modal-ribbon"></div>
+      <div class="modal-header">
+        <h2 class="modal-title">🐾 Acchiappa il gatto</h2>
+        <button class="close-btn" id="close-catch-btn">✕</button>
+      </div>
+      <p class="slide-text" style="margin-bottom:10px;font-size:0.9rem;">
+        Hai 15 secondi per prendere più gatti possibile mentre 🐈‍⬛ e 🐈 si danno il turno!
+      </p>
+      <div class="catch-hud">
+        <span id="catch-score">Punti: 0</span>
+        <span id="catch-time">Tempo: 15s</span>
+      </div>
+      <div class="catch-arena" id="catch-arena">
+        <div id="catch-target" class="catch-target" style="top:88px;left:135px;display:none;">🐈‍⬛</div>
+      </div>
+      <div class="catch-result" id="catch-result"></div>
+      <button class="action-btn" id="catch-start-btn" onclick="startCatchGame()">Avvia minigioco 🐾</button>
+    </div>
+  </div>
+
+  <!-- Modale della Luna (Giorno 18) -->
+  <div class="modal-overlay" id="moon-modal">
+    <div class="modal-card">
+      <div class="modal-ribbon"></div>
+      <div class="modal-header">
+        <h2 class="modal-title">🌕 Sotto la stessa luce</h2>
+        <button class="close-btn" id="close-moon-btn">✕</button>
+      </div>
+      <img class="moon-photo" src="luna.JPG" alt="Luna" />
+      <div class="moon-quote">
+        «se ti manco guarda la luna la starò guardando anche io perché mi piace pensare di essere uniti dalla stessa luce»
+      </div>
+      <button class="back-cover-btn" id="close-moon-bottom-btn">Chiudi</button>
+    </div>
+  </div>
+
+  <script>
+    const PREVIEW_MODE = true;
+    const WHATSAPP_NUMBER = "393518209903";
+    const CATCH_GAME_DAY = 11;
+    const MOON_DAY = 18;
+
+    function getWhatsAppLink(message) {
+      const encoded = encodeURIComponent(message);
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+    }
+
+    // Tutti i 24 gatti (gatto1.jpg .. gatto24.jpg) in ordine casuale senza ripetizioni
+    const randomCatFiles = (() => {
+      const files = Array.from({ length: 24 }, (_, i) => `gatto${i + 1}.jpg`);
+      for (let i = files.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [files[i], files[j]] = [files[j], files[i]];
+      }
+      return files;
+    })();
+
+    const slides = [
+      {
+        day: 0,
+        badge: "🎄 DICEMBRE • PER TE",
+        title: "24 piccoli motivi per sorridere insieme",
+        text: "Di solito a dicembre si regalano i soliti calendari pieni di cioccolatini, ma io volevo farti qualcosa di diverso: un pensiero solo tuo, fatto per ricordarti ogni giorno quanto sei speciale, quanto sei forte e quanto ci tengo a te.",
+        extraHTML: `
+          <button class="action-btn" onclick="goToSlide(1)">Inizia dal Giorno 1 ✦</button>
+        `
+      },
+      {
+        day: 1,
+        badge: "❄️ 1 DICEMBRE • INIZIO",
+        title: "Il primo giorno del nostro dicembre",
+        text: "Non servono grandi frasi per iniziare: volevo solo che ogni giorno avesse un pensiero dedicato a te, per farti sentire sempre accompagnata e pensata.",
+        quote: "«Le cose più belle non sono quelle che si comprano, ma quelle che ti fanno sentire al sicuro anche a distanza.»"
+      },
+      {
+        day: 2,
+        badge: "🎁 2 DICEMBRE • GIOCO",
+        title: "A quale sto pensando?",
+        text: "Ci sono tante canzoni che mi fanno venire in mente te, ma sono troppe da dedicare tutte: perciò lascio scegliere a te a quale sto pensando adesso.",
+        extraHTML: `
+          <a class="action-btn" href="${getWhatsAppLink("Ho indovinato per il Giorno 2! Secondo me è: ")}" target="_blank" rel="noopener">
+            Indovina 💬
+          </a>
+        `
+      },
+      {
+        day: 3,
+        badge: "✨ 3 DICEMBRE • LA TUA FORZA",
+        title: "Ammiro la donna che sei",
+        text: "Una delle cose che più mi colpisce di te è la tua forza: il modo in cui affronti le giornate, tieni testa a tutto e resti sempre te stessa, anche quando le cose si fanno pesanti."
+      },
+      {
+        day: 4,
+        badge: "🎟️ 4 DICEMBRE • BUONO REGALO",
+        title: "Un desiderio a tua scelta",
+        text: "Oggi niente regole: hai appena sbloccato un buono valido per un'uscita o una serata organizzata interamente come vuoi tu quando verrai.",
+        extraHTML: `
+          <div class="interactive-box">
+            <strong>🎁 Coupon Natalizio #01</strong><br>
+            <span style="font-size:0.86rem;color:var(--text-muted);">Valido appena sarai qui: scegli tu cosa fare e dove andare.</span>
+          </div>
+        `
+      },
+      {
+        day: 5,
+        badge: "🎄 5 DICEMBRE • PICCOLO QUIZ",
+        title: "I posti dove frequento più spesso",
+        text: "Tocca la tua risposta e inviamela direttamente su WhatsApp:",
+        extraHTML: `
+          <div class="interactive-box">
+            <a class="quiz-option" href="${getWhatsAppLink("Quiz Giorno 5 — Secondo me il posto dove frequenti più spesso è: Bagno 🚽")}" target="_blank" rel="noopener">
+              <span>Bagno</span>
+              <span class="send-tag">Invia 💬</span>
+            </a>
+            <a class="quiz-option" href="${getWhatsAppLink("Quiz Giorno 5 — Secondo me il posto dove frequenti più spesso è: Lidl 🛒")}" target="_blank" rel="noopener">
+              <span>Lidl</span>
+              <span class="send-tag">Invia 💬</span>
+            </a>
+            <a class="quiz-option" href="${getWhatsAppLink("Quiz Giorno 5 — Secondo me il posto dove frequenti più spesso è: Dentro la tua testa 🧠❤️")}" target="_blank" rel="noopener">
+              <span>Dentro la tua testa</span>
+              <span class="send-tag">Invia 💬</span>
+            </a>
+          </div>
+        `
+      },
+      {
+        day: 6,
+        badge: "❄️ 6 DICEMBRE • PRESENZA",
+        title: "Io ci sono sempre per te",
+        text: "Qualunque giornata storta tu possa avere, ricordati che non devi portare tutto da sola: io ci sono sempre, pronto ad ascoltarti, sostenerti e farti tornare il sorriso."
+      },
+      {
+        day: 7,
+        badge: "💋 7 DICEMBRE • RICARICA",
+        title: "Contatore di baci",
+        text: "Tocca il pulsante qui sotto per accumulare i baci che ti devo appena ci vediamo.",
+        extraHTML: `
+          <div class="interactive-box">
+            <div class="kiss-display" id="kiss-count">0 💋</div>
+            <button class="action-btn" onclick="addKiss()">Aggiungi un bacio</button>
+          </div>
+        `
+      },
+      {
+        day: 8,
+        badge: "✨ 8 DICEMBRE • VALORE",
+        title: "Non sottovalutarti mai",
+        text: "Sei una donna forte, intelligente e capace di superare qualsiasi ostacolo. Anche nei momenti in cui dubiti di te stessa, io vedo perfettamente quanto vali."
+      },
+      {
+        day: 9,
+        badge: "🎄 9 DICEMBRE • PROMESSA",
+        title: "Sempre dalla tua parte",
+        text: "Qualsiasi cosa succeda, io resto al tuo fianco. Faccio il tifo per te in ogni tuo passo e non smetterò mai di esserci quando avrai bisogno di me."
+      },
+      {
+        day: 10,
+        badge: "🍫 10 DICEMBRE • BUONO DOLCE",
+        title: "Pausa golosa",
+        text: "Quando sarai qui hai diritto a una merenda, una cioccolata calda o il tuo dolce preferito offerto da me.",
+        extraHTML: `
+          <div class="interactive-box">
+            <strong>🍬 Coupon Natalizio #02</strong><br>
+            <span style="font-size:0.86rem;color:var(--text-muted);">Pronto da riscattare appena arrivi: scegli tu dove e quando.</span>
+          </div>
+        `
+      },
+      {
+        day: 11,
+        badge: "❄️ 11 DICEMBRE • DETTAGLI",
+        title: "Le piccole cose che contano",
+        text: "Sono i messaggi improvvisi, la tua voce, le risate per niente e la complicità che abbiamo a rendere unico ogni singolo giorno con te."
+      },
+      {
+        day: 12,
+        badge: "🎄 12 DICEMBRE • METÀ STRADA",
+        title: "Siamo a metà del viaggio",
+        text: "Dodici giorni passati insieme, e ogni giorno sono ancora più convinto di quanto sia bello averti nella mia vita."
+      },
+      {
+        day: 13,
+        badge: "✨ 13 DICEMBRE • COMPLICITÀ",
+        title: "Io e te",
+        text: "Con te mi sento nel posto giusto senza bisogno di fingere nulla. Basta una tua parola o un tuo sguardo per cambiare in meglio tutta la giornata."
+      },
+      {
+        day: 14,
+        badge: "📸 14 DICEMBRE • SFIDA",
+        title: "Mandami una foto adesso",
+        text: "La sfida di oggi è semplice: mandami su WhatsApp un selfie o una foto di quello che stai facendo in questo momento.",
+        extraHTML: `
+          <a class="action-btn" href="${getWhatsAppLink("Ecco la mia foto per la sfida del Giorno 14! 📸")}" target="_blank" rel="noopener">
+            Invia su WhatsApp 📸
+          </a>
+        `
+      },
+      {
+        day: 15,
+        badge: "❄️ 15 DICEMBRE • CALORE",
+        title: "Un abbraccio che sistema tutto",
+        text: "Quando sarai qui ti darò uno di quegli abbracci lunghi in cui spariscono tutti i pensieri e resta solo la pace di stare insieme."
+      },
+      {
+        day: 16,
+        badge: "🎄 16 DICEMBRE • ORGOGLIO",
+        title: "Fiero di te",
+        text: "Sono davvero fiero della persona che sei: della tua sensibilità, del tuo carattere e della determinazione con cui vai avanti ogni giorno."
+      },
+      {
+        day: 17,
+        badge: "✨ 17 DICEMBRE • BUONO PROGRAMMA",
+        title: "Giornata o serata a modo tuo",
+        text: "Quando verrai ci organizziamo come preferisci tu: un giro, un locale, qualcosa di buono o un programma scelto interamente da te.",
+        extraHTML: `
+          <div class="interactive-box">
+            <strong>🎄 Coupon Natalizio #03</strong><br>
+            <span style="font-size:0.86rem;color:var(--text-muted);">Nessun veto: decidi tu il programma.</span>
+          </div>
+        `
+      },
+      {
+        day: 18,
+        badge: "✨ 18 DICEMBRE • SOTTO LO STESSO CIELO",
+        title: "Anche quando siamo lontani",
+        text: "La distanza non cambia mai quello che provo per te: basta alzare lo sguardo per sentirci vicini in qualsiasi momento."
+      },
+      {
+        day: 19,
+        badge: "🎄 19 DICEMBRE • SINCERITÀ",
+        title: "Grazie di esserci",
+        text: "Grazie per come sei, per la tua dolcezza, per la tua forza e per il modo in cui riesci a rendere migliore tutto quello che tocchi."
+      },
+      {
+        day: 20,
+        badge: "❄️ 20 DICEMBRE • VICINANZA",
+        title: "Il tuo punto fermo",
+        text: "Nei giorni belli e in quelli più difficili, ricordati che qui hai un punto fermo che non si sposta: io ci sono e ci sarò sempre per te."
+      },
+      {
+        day: 21,
+        badge: "✨ 21 DICEMBRE • INVERNO",
+        title: "Il giorno più corto dell'anno",
+        text: "Anche nelle giornate più corte e fredde dell'anno, tu resti la luce che scalda tutto."
+      },
+      {
+        day: 22,
+        badge: "🎄 22 DICEMBRE • DESIDERIO",
+        title: "Tutto quello che ci aspetta",
+        text: "Spero che nei prossimi mesi riusciremo a prenderci tutte le soddisfazioni, i viaggi e i momenti belli che meritiamo insieme."
+      },
+      {
+        day: 23,
+        badge: "🎁 23 DICEMBRE • QUASI CI SIAMO",
+        title: "Manca pochissimo",
+        text: "Domani si apre l'ultima casella: preparati perché questo percorso sta per arrivare al suo giorno più bello."
+      },
+      {
+        day: 24,
+        badge: "🎄 24 DICEMBRE • BUON NATALE",
+        title: "Buon Natale, amore mio",
+        text: "Siamo arrivati all'ultima casella di questo calendario, ma è solo un piccolo assaggio di tutto quello che voglio darti e vivere con te. Ti auguro un Natale pieno di serenità, sorrisi e amore.",
+        quote: "«Sei una donna straordinaria, e averti accanto è il regalo più grande che potessi desiderare.»"
+      }
+    ];
+
+    let currentIndex = 0;
+    let kissCount = parseInt(localStorage.getItem('advent_kisses') || '0', 10);
+
+    // Minigioco Acchiappa il gatto (alternanza 🐈‍⬛ e 🐈)
+    let catchTimer = null;
+    let catchMoveTimer = null;
+    let catchScore = 0;
+    let catchTimeLeft = 15;
+    let catchActive = false;
+    let catTurn = 0;
+    const catEmojis = ["🐈‍⬛", "🐈"];
+
+    function stopCatchGame() {
+      catchActive = false;
+      clearInterval(catchTimer);
+      clearInterval(catchMoveTimer);
+      catchTimer = null;
+      catchMoveTimer = null;
+    }
+
+    function moveCatRandomly() {
+      const arena = document.getElementById('catch-arena');
+      const target = document.getElementById('catch-target');
+      if (!arena || !target) return;
+
+      const maxX = Math.max(8, arena.clientWidth - target.clientWidth - 8);
+      const maxY = Math.max(8, arena.clientHeight - target.clientHeight - 8);
+
+      const x = Math.floor(Math.random() * maxX);
+      const y = Math.floor(Math.random() * maxY);
+
+      target.textContent = catEmojis[catTurn % 2];
+      catTurn += 1;
+      target.style.left = `${x}px`;
+      target.style.top = `${y}px`;
+    }
+
+    window.startCatchGame = function() {
+      stopCatchGame();
+      catchScore = 0;
+      catchTimeLeft = 15;
+      catchActive = true;
+      catTurn = 0;
+
+      const scoreEl = document.getElementById('catch-score');
+      const timeEl = document.getElementById('catch-time');
+      const resultEl = document.getElementById('catch-result');
+      const target = document.getElementById('catch-target');
+      const startBtn = document.getElementById('catch-start-btn');
+
+      if (scoreEl) scoreEl.textContent = `Punti: 0`;
+      if (timeEl) timeEl.textContent = `Tempo: 15s`;
+      if (resultEl) resultEl.textContent = `Acchiappali al volo!`;
+      if (startBtn) startBtn.textContent = `In corso...`;
+
+      if (target) {
+        target.style.display = 'flex';
+        moveCatRandomly();
+        target.onpointerdown = (e) => {
+          e.preventDefault();
+          if (!catchActive) return;
+          catchScore += 1;
+          if (scoreEl) scoreEl.textContent = `Punti: ${catchScore}`;
+          moveCatRandomly();
+        };
+      }
+
+      catchMoveTimer = setInterval(() => {
+        if (catchActive) moveCatRandomly();
+      }, 750);
+
+      catchTimer = setInterval(() => {
+        catchTimeLeft -= 1;
+        if (timeEl) timeEl.textContent = `Tempo: ${catchTimeLeft}s`;
+        if (catchTimeLeft <= 0) {
+          stopCatchGame();
+          if (target) target.style.display = 'none';
+          if (startBtn) startBtn.textContent = `Gioca ancora 🐾`;
+          if (resultEl) {
+            resultEl.textContent = `Tempo scaduto! Hai acchiappato ${catchScore} ${catchScore === 1 ? 'gatto' : 'gatti'}!`;
+          }
+        }
+      }, 1000);
+    };
+
+    window.openCatchModal = function() {
+      stopCatchGame();
+      const target = document.getElementById('catch-target');
+      const scoreEl = document.getElementById('catch-score');
+      const timeEl = document.getElementById('catch-time');
+      const resultEl = document.getElementById('catch-result');
+      const startBtn = document.getElementById('catch-start-btn');
+
+      if (target) target.style.display = 'none';
+      if (scoreEl) scoreEl.textContent = 'Punti: 0';
+      if (timeEl) timeEl.textContent = 'Tempo: 15s';
+      if (resultEl) resultEl.textContent = '';
+      if (startBtn) startBtn.textContent = 'Avvia minigioco 🐾';
+
+      document.getElementById('catch-modal').classList.add('open');
+    };
+
+    window.openMoonModal = function() {
+      document.getElementById('moon-modal').classList.add('open');
+    };
+
+    const viewport = document.getElementById('card-viewport');
+    const dayIndicator = document.getElementById('day-indicator');
+    const progressFill = document.getElementById('progress-fill');
+    const dotsBar = document.getElementById('dots-bar');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+
+    function getUnlockedMaxDay() {
+      if (PREVIEW_MODE) return 24;
+      const now = new Date();
+      if (now.getMonth() === 11) return Math.min(now.getDate(), 24);
+      return 0;
+    }
+
+    function getTodayDay() {
+      const now = new Date();
+      if (now.getMonth() === 11 && now.getDate() <= 24) return now.getDate();
+      return 1;
+    }
+
+    function isDayUnlocked(day) {
+      if (day === 0) return true;
+      return day <= getUnlockedMaxDay();
+    }
+
+    function renderDots() {
+      dotsBar.innerHTML = '';
+      slides.forEach((_, idx) => {
+        const d = document.createElement('span');
+        d.className = 'dot' + (idx === currentIndex ? ' active' : '');
+        dotsBar.appendChild(d);
+      });
+    }
+
+    function renderSlide() {
+      stopCatchGame();
+      const slide = slides[currentIndex];
+      const unlocked = isDayUnlocked(slide.day);
+
+      dayIndicator.textContent = slide.day === 0 ? '✦ Copertina' : `✦ Giorno ${slide.day} / 24`;
+      progressFill.style.width = `${(currentIndex / 24) * 100}%`;
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === slides.length - 1;
+      renderDots();
+
+      if (!unlocked) {
+        viewport.innerHTML = `
+          <div class="slide-card">
+            <span class="badge">${slide.badge}</span>
+            <div class="locked-screen">
+              <div class="locked-icon">🔒</div>
+              <h2 class="slide-title">Casella ancora chiusa</h2>
+              <p class="slide-text">Questa sorpresa si sbloccherà il <strong>${slide.day} Dicembre</strong>.</p>
+            </div>
+            <div class="card-footer">
+              <span>Giorno ${slide.day} di 24</span>
+              <span>🎄 Dicembre</span>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const catFile = slide.day > 0 ? randomCatFiles[slide.day - 1] : null;
+
+      let secretTriggerHTML = '';
+      if (slide.day === CATCH_GAME_DAY) {
+        secretTriggerHTML = `<button class="secret-emoji-btn" onclick="openCatchModal()" aria-label="Apri minigioco">🐈</button>`;
+      } else if (slide.day === MOON_DAY) {
+        secretTriggerHTML = `<button class="secret-emoji-btn" onclick="openMoonModal()" aria-label="Guarda la luna">🌕</button>`;
+      }
+
+      const catBottomRightHTML = catFile
+        ? `<div class="bottom-right-cat-wrap">${secretTriggerHTML}<img class="bottom-right-cat" src="${catFile}" alt="Giorno ${slide.day}" /></div>`
+        : '';
+
+      const quoteBlock = slide.quote
+        ? `<div class="quote-box">${slide.quote}</div>`
+        : '';
+
+      viewport.innerHTML = `
+        <div class="slide-card">
+          <div>
+            <span class="badge">${slide.badge}</span>
+            <h1 class="slide-title">${slide.title}</h1>
+            <div class="divider"></div>
+            <p class="slide-text">${slide.text}</p>
+            ${quoteBlock}
+            ${slide.extraHTML || ''}
+            ${catBottomRightHTML}
+          </div>
+          <div class="card-footer">
+            <span>${slide.day === 0 ? 'Inizio' : `Giorno ${slide.day} di 24`}</span>
+            <span>🎄 Dicembre</span>
+          </div>
+        </div>
+      `;
+
+      const kissEl = document.getElementById('kiss-count');
+      if (kissEl) kissEl.textContent = `${kissCount} 💋`;
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      currentIndex = index;
+      renderSlide();
+    }
+
+    prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+    document.getElementById('today-btn').addEventListener('click', () => {
+      goToSlide(getTodayDay());
+    });
+
+    let touchStartX = 0;
+    viewport.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 50) {
+        if (diff < 0) goToSlide(currentIndex + 1);
+        else goToSlide(currentIndex - 1);
+      }
+    }, { passive: true });
+
+    window.addKiss = function() {
+      kissCount += 1;
+      localStorage.setItem('advent_kisses', kissCount);
+      const kissEl = document.getElementById('kiss-count');
+      if (kissEl) kissEl.textContent = `${kissCount} 💋`;
+    };
+
+    // Gestione chiusura modali
+    const mapModal = document.getElementById('map-modal');
+    const catchModal = document.getElementById('catch-modal');
+    const moonModal = document.getElementById('moon-modal');
+    const catsGrid = document.getElementById('cats-grid');
+
+    function buildCatsGrid() {
+      catsGrid.innerHTML = '';
+      const today = getTodayDay();
+
+      for (let day = 1; day <= 24; day++) {
+        const btn = document.createElement('button');
+        const unlocked = isDayUnlocked(day);
+        btn.className = 'cat-btn'
+          + (day === today ? ' today' : '')
+          + (!unlocked ? ' locked' : '');
+        btn.setAttribute('aria-label', `Giorno ${day}`);
+
+        const idx = day - 1;
+        const col = idx % 5;
+        const row = Math.floor(idx / 5);
+        btn.style.backgroundPosition = `${(col * 100) / 4}% ${(row * 100) / 4}%`;
+
+        btn.addEventListener('click', () => {
+          mapModal.classList.remove('open');
+          goToSlide(day);
+        });
+
+        catsGrid.appendChild(btn);
+      }
+    }
+
+    document.getElementById('open-map-btn').addEventListener('click', () => {
+      buildCatsGrid();
+      mapModal.classList.add('open');
+    });
+
+    document.getElementById('close-map-btn').addEventListener('click', () => {
+      mapModal.classList.remove('open');
+    });
+
+    document.getElementById('back-cover-btn').addEventListener('click', () => {
+      mapModal.classList.remove('open');
+      goToSlide(0);
+    });
+
+    document.getElementById('close-catch-btn').addEventListener('click', () => {
+      stopCatchGame();
+      catchModal.classList.remove('open');
+    });
+
+    document.getElementById('close-moon-btn').addEventListener('click', () => {
+      moonModal.classList.remove('open');
+    });
+
+    document.getElementById('close-moon-bottom-btn').addEventListener('click', () => {
+      moonModal.classList.remove('open');
+    });
+
+    [mapModal, catchModal, moonModal].forEach((m) => {
+      m.addEventListener('click', (e) => {
+        if (e.target === m) {
+          if (m === catchModal) stopCatchGame();
+          m.classList.remove('open');
+        }
+      });
+    });
+
+    // Effetto neve
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let snowEnabled = true;
+    let flakes = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 55; i++) {
+      flakes.push({
+        x: Math.random() * canvas
